@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "pstack",
+  "name": "Pstack",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": {
+    "name": "AZenking",
+    "url": "https://github.com/AZenking"
+  },
+  "repository": "https://github.com/AZenking/pstack",
+  "homepage": "https://github.com/AZenking/pstack#readme",
+  "description": "Manage orca-pstack roles, reasoning budgets, project verification rules, and run checkpoints in Orca.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "pstack",
+        "title": "Pstack",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "pstack.refresh",
+        "title": "Pstack: Refresh Status"
+      },
+      {
+        "id": "pstack.check",
+        "title": "Pstack: Check Installation"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "pstack-status",
+        "text": "pstack",
+        "icon": "blocks",
+        "tone": "neutral",
+        "tooltip": "Pstack status — click to refresh",
+        "command": "pstack.refresh"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
